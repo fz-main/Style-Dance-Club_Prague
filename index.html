@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Dance Club | Praha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@300;400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --gold-dark: #8B6914;
+  --black: #080808;
+  --black-2: #111111;
+  --black-3: #1A1A1A;
+  --white: #F5F0E8;
+  --red: #E63030;
+  --neon: #00FFD1;
+  --bg: #0A0A0A;
+  --transition: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  opacity: 0.7;
+}
+body:hover .cursor { opacity: 1; }
+
+/* ─── LOADER / INTRO ANIMATION ─── */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.loader-bars {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+.loader-bar {
+  width: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: barDance 1.2s ease-in-out infinite;
+}
+.loader-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+.loader-bar:nth-child(2) { height: 40px; animation-delay: 0.1s; }
+.loader-bar:nth-child(3) { height: 60px; animation-delay: 0.2s; }
+.loader-bar:nth-child(4) { height: 80px; animation-delay: 0.3s; }
+.loader-bar:nth-child(5) { height: 60px; animation-delay: 0.4s; }
+.loader-bar:nth-child(6) { height: 40px; animation-delay: 0.5s; }
+.loader-bar:nth-child(7) { height: 20px; animation-delay: 0.6s; }
+
+@keyframes barDance {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+.loader-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 12vw, 120px);
+  color: var(--white);
+  letter-spacing: 0.15em;
+  position: relative;
+  overflow: hidden;
+}
+.loader-text span {
+  display: inline-block;
+  animation: letterDrop 0.8s var(--transition) both;
+}
+.loader-text span:nth-child(1) { animation-delay: 0.3s; }
+.loader-text span:nth-child(2) { animation-delay: 0.4s; }
+.loader-text span:nth-child(3) { animation-delay: 0.5s; }
+.loader-text span:nth-child(4) { animation-delay: 0.6s; }
+.loader-text span:nth-child(5) { animation-delay: 0.7s; }
+.loader-text span:nth-child(6) { animation-delay: 0.8s; }
+.loader-text span:nth-child(7) { animation-delay: 0.9s; }
+.loader-text span:nth-child(8) { animation-delay: 1.0s; }
+.loader-text span:nth-child(9) { animation-delay: 1.1s; }
+.loader-text span:nth-child(10) { animation-delay: 1.2s; }
+.loader-text span:nth-child(11) { animation-delay: 1.3s; }
+.loader-text span:nth-child(12) { animation-delay: 1.4s; }
+
+@keyframes letterDrop {
+  0% { transform: translateY(-100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.loader-subtitle {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(8px, 2vw, 14px);
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 1.8s;
+}
+
+.loader-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  width: 0;
+  animation: lineGrow 2.2s ease forwards 0.2s;
+}
+
+@keyframes lineGrow { to { width: 100%; } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loader-exit {
+  animation: loaderExit 0.8s var(--transition) forwards;
+}
+@keyframes loaderExit {
+  0% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: top; }
+}
+
+/* ─── PARTICLE CANVAS ─── */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px);
+  background: rgba(8,8,8,0.7);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  transform: translateY(-100%);
+  animation: navSlide 0.6s ease forwards 2.8s;
+}
+
+@keyframes navSlide { to { transform: translateY(0); } }
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Language switcher */
+.lang-switch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.lang-btn {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 4px 10px;
+  border: 1px solid rgba(201,168,76,0.3);
+  background: transparent;
+  color: rgba(245,240,232,0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.lang-btn.active, .lang-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+
+/* ─── HAMBURGER ─── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  width: 28px; height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+  display: block;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translateY(7px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translateY(-7px); }
+
+/* Mobile nav overlay */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(8,8,8,0.97);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  backdrop-filter: blur(20px);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--gold); }
+
+/* ─── HERO ─── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 30%, rgba(0,255,209,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(230,48,48,0.05) 0%, transparent 60%),
+    var(--bg);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 120px 24px 80px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(8px, 1.5vw, 12px);
+  font-weight: 300;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 3s;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 18vw, 220px);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  position: relative;
+}
+
+.hero-title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-line span {
+  display: block;
+  opacity: 0;
+  transform: translateY(110%);
+  animation: titleReveal 1s var(--transition) forwards;
+}
+.hero-title-line:nth-child(1) span { animation-delay: 3.1s; }
+.hero-title-line:nth-child(2) span { animation-delay: 3.25s; }
+.hero-title-line:nth-child(3) span { animation-delay: 3.4s; color: var(--gold); -webkit-text-stroke: 0; }
+
+@keyframes titleReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title .outline {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+
+.hero-divider {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 40px auto;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 3.8s;
+}
+
+.hero-desc {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(12px, 1.8vw, 15px);
+  color: rgba(245,240,232,0.6);
+  max-width: 520px;
+  margin: 0 auto 48px;
+  line-height: 1.9;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 4s;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 4.2s;
+}
+
+.btn-primary {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 18px 44px;
+  background: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--transition);
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.4); }
+
+.btn-outline {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 17px 44px;
+  border: 1.5px solid rgba(201,168,76,0.5);
+  color: var(--white);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 4.6s;
+}
+.scroll-hint span {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.4em;
+  color: rgba(245,240,232,0.3);
+  text-transform: uppercase;
+}
+.scroll-arrow {
+  width: 1px; height: 60px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  position: relative;
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.6); opacity: 0.4; }
+}
+
+/* ─── MARQUEE ─── */
+.marquee-section {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(201,168,76,0.2);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  background: rgba(201,168,76,0.04);
+  overflow: hidden;
+  padding: 18px 0;
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: marqueeScroll 18s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 3vw, 28px);
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.marquee-item::before {
+  content: '✦';
+  color: rgba(201,168,76,0.4);
+  font-size: 12px;
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── SECTIONS COMMON ─── */
+section {
+  position: relative;
+  z-index: 2;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 48px;
+}
+
+.section-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+/* ─── ADVANTAGES ─── */
+#advantages {
+  background: var(--black-2);
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 64px;
+}
+
+.adv-card {
+  background: var(--black-3);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s var(--transition);
+  cursor: default;
+}
+.adv-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--transition);
+}
+.adv-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 100% at 50% 120%, rgba(201,168,76,0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.adv-card:hover { transform: translateY(-8px); }
+.adv-card:hover::before { transform: scaleX(1); }
+.adv-card:hover::after { opacity: 1; }
+
+.adv-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: rgba(201,168,76,0.1);
+  line-height: 1;
+  position: absolute;
+  top: 20px; right: 24px;
+  transition: color 0.4s;
+  pointer-events: none;
+}
+.adv-card:hover .adv-number { color: rgba(201,168,76,0.18); }
+
+.adv-icon {
+  font-size: 36px;
+  margin-bottom: 24px;
+  display: block;
+  filter: grayscale(0.3);
+  transition: filter 0.3s, transform 0.5s;
+}
+.adv-card:hover .adv-icon { filter: none; transform: scale(1.1) rotate(5deg); }
+
+.adv-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.adv-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.9;
+}
+
+/* ─── SERVICES ─── */
+#services {
+  background: var(--bg);
+}
+
+.services-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  margin-top: 64px;
+  align-items: start;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.srv-tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--black-2);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.srv-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(201,168,76,0.08), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--transition);
+}
+.srv-tab:hover::before, .srv-tab.active::before { transform: scaleX(1); }
+.srv-tab.active, .srv-tab:hover {
+  border-left-color: var(--gold);
+}
+.srv-tab-icon { font-size: 22px; flex-shrink: 0; }
+.srv-tab-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(245,240,232,0.7);
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+  position: relative;
+  z-index: 1;
+}
+.srv-tab.active .srv-tab-name, .srv-tab:hover .srv-tab-name { color: var(--gold); }
+
+.services-panel {
+  position: sticky;
+  top: 100px;
+}
+
+.srv-panel {
+  display: none;
+}
+.srv-panel.active {
+  display: block;
+  animation: panelReveal 0.5s ease;
+}
+@keyframes panelReveal {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.srv-panel-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  color: var(--white);
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.srv-panel-desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.srv-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.srv-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.srv-meta-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 8px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+}
+.srv-meta-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.srv-visual {
+  width: 100%;
+  height: 220px;
+  background: var(--black-2);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.srv-visual-emoji {
+  font-size: 80px;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.4));
+  animation: float 4s ease-in-out infinite;
+}
+.srv-visual-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 80%, rgba(201,168,76,0.15), transparent);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ─── GALLERY / CARDS ─── */
+#gallery {
+  background: var(--black-2);
+  overflow: hidden;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 300px 200px;
+  gap: 3px;
+  margin-top: 64px;
+}
+
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-card:nth-child(1) { grid-row: 1 / 3; }
+.gallery-card:nth-child(4) { grid-column: 2 / 4; }
+
+.gallery-card-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.8s var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+.gallery-card:hover .gallery-card-bg { transform: scale(1.08); }
+
+.gc1 { background: linear-gradient(135deg, #1a0a00, #3d2200); }
+.gc2 { background: linear-gradient(135deg, #000d1a, #001a3d); }
+.gc3 { background: linear-gradient(135deg, #0d001a, #1a003d); }
+.gc4 { background: linear-gradient(135deg, #001a00, #003d1a); }
+.gc5 { background: linear-gradient(135deg, #1a0010, #3d0020); }
+
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8,8,8,0.9) 0%, transparent 60%);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: all 0.5s var(--transition);
+}
+.gallery-card:hover .gallery-card-overlay { transform: translateY(0); opacity: 1; }
+
+.gc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--white);
+  letter-spacing: 0.08em;
+}
+.gc-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+.gallery-card-border {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gold);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.gallery-card:hover .gallery-card-border { opacity: 0.6; }
+
+/* ─── STATS ─── */
+.stats-strip {
+  background: rgba(201,168,76,0.06);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.stat-item {
+  text-align: center;
+  padding: 32px 16px;
+  position: relative;
+}
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 1px; height: 60%;
+  background: rgba(201,168,76,0.2);
+}
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 8px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-top: 8px;
+  display: block;
+}
+
+/* ─── HOURS & INFO ─── */
+#info {
+  background: var(--bg);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 64px;
+}
+
+.info-block-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hours-table tr {
+  border-bottom: 1px solid rgba(245,240,232,0.06);
+}
+.hours-table tr:last-child { border-bottom: none; }
+.hours-table td {
+  padding: 12px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  vertical-align: middle;
+}
+.hours-table td:first-child { color: rgba(245,240,232,0.5); }
+.hours-table td:last-child { color: var(--white); text-align: right; }
+.hours-table .open-day td:last-child { color: var(--gold); }
+.hours-closed { color: rgba(245,240,232,0.3) !important; }
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.dot-open { background: #00ff7f; box-shadow: 0 0 8px #00ff7f; animation: dotPulse 2s infinite; }
+.dot-closed { background: rgba(245,240,232,0.2); }
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background: var(--black-2);
+  border-left: 2px solid rgba(201,168,76,0.3);
+  transition: border-color 0.3s;
+}
+.contact-item:hover { border-left-color: var(--gold); }
+.contact-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.contact-details { flex: 1; }
+.contact-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 8px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+  margin-bottom: 4px;
+}
+.contact-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--white);
+}
+.contact-value a { color: var(--gold); text-decoration: none; }
+.contact-value a:hover { text-decoration: underline; }
+
+/* ─── MAP ─── */
+#map-section {
+  background: var(--black-2);
+}
+.map-container {
+  margin-top: 48px;
+  position: relative;
+  border: 1px solid rgba(201,168,76,0.2);
+  overflow: hidden;
+}
+.map-container iframe {
+  width: 100%;
+  height: 480px;
+  border: none;
+  display: block;
+  filter: grayscale(0.2) contrast(0.95);
+}
+.map-overlay-corner {
+  position: absolute;
+  width: 30px; height: 30px;
+  border-color: var(--gold);
+  border-style: solid;
+  pointer-events: none;
+}
+.map-overlay-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.map-overlay-corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+.map-overlay-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+.map-overlay-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  position: relative;
+  z-index: 2;
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 60px 48px 40px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(245,240,232,0.06);
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+.footer-logo span { color: var(--gold); }
+.footer-tagline {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: rgba(245,240,232,0.3);
+  margin-top: 6px;
+  letter-spacing: 0.1em;
+}
+.footer-nav {
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.footer-nav-col h4 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.footer-nav-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-nav-col ul li a {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: rgba(245,240,232,0.4);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-nav-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: rgba(245,240,232,0.25);
+}
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+.footer-social a {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(245,240,232,0.5);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.footer-social a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s var(--transition);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .section-inner { padding: 80px 32px; }
+  .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-layout { grid-template-columns: 1fr; gap: 40px; }
+  .services-panel { position: static; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-card:nth-child(1) { grid-row: auto; }
+  .gallery-card:nth-child(4) { grid-column: auto; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section-inner { padding: 64px 24px; }
+  .advantages-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .info-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+  .gallery-card { height: 200px; }
+  .footer-inner { padding: 0; }
+  footer { padding: 48px 24px 32px; }
+  .footer-top { flex-direction: column; }
+  .footer-nav { flex-direction: column; gap: 32px; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+
+@media (max-width: 480px) {
+  .stats-inner { grid-template-columns: 1fr; }
+  .stat-item::after { display: none; }
+}
+
+/* Hidden language content */
+[data-lang] { display: none; }
+[data-lang].lang-active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Particle canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-bars">
+    <div class="loader-bar"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-bar"></div>
+  </div>
+  <div class="loader-text">
+    <span>S</span><span>T</span><span>Y</span><span>L</span><span>E</span>
+  </div>
+  <div class="loader-subtitle">Dance Club — Praha</div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">STYLE<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#advantages" data-nav="nav-adv">Výhody</a></li>
+    <li><a href="#services" data-nav="nav-srv">Služby</a></li>
+    <li><a href="#gallery" data-nav="nav-gal">Atmosféra</a></li>
+    <li><a href="#info" data-nav="nav-info">Kontakt</a></li>
+    <li><a href="#map-section" data-nav="nav-map">Mapa</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#advantages" onclick="toggleMobileNav()" data-nav="nav-adv">Výhody</a>
+  <a href="#services" onclick="toggleMobileNav()" data-nav="nav-srv">Služby</a>
+  <a href="#gallery" onclick="toggleMobileNav()" data-nav="nav-gal">Atmosféra</a>
+  <a href="#info" onclick="toggleMobileNav()" data-nav="nav-info">Kontakt</a>
+  <a href="#map-section" onclick="toggleMobileNav()" data-nav="nav-map">Mapa</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-text="nav-eyebrow">Praha · Holešovice · Argentinská 702/1</div>
+    <h1 class="hero-title">
+      <span class="hero-title-line"><span>STYLE</span></span>
+      <span class="hero-title-line"><span class="outline">DANCE</span></span>
+      <span class="hero-title-line"><span>CLUB</span></span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc" id="hero-desc">Taneční club v srdci Holešovic. Otevřeno každý pátek a sobotu od 21:00 do 5:00. Přijď si zatančit, zapomenout a prožít nezapomenutelnou noc.</p>
+    <div class="hero-cta">
+      <a href="#info" class="btn-primary"><span id="cta-primary">Rezervuj místo</span></a>
+      <a href="#services" class="btn-outline" id="cta-secondary">Naše Služby</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Style Dance Club</span>
+    <span class="marquee-item">Praha Holešovice</span>
+    <span class="marquee-item">Pá & So 21:00–5:00</span>
+    <span class="marquee-item">+420 728 722 185</span>
+    <span class="marquee-item">Argentinská 702/1</span>
+    <span class="marquee-item">Dance · Music · Vibes</span>
+    <span class="marquee-item">Style Dance Club</span>
+    <span class="marquee-item">Praha Holešovice</span>
+    <span class="marquee-item">Pá & So 21:00–5:00</span>
+    <span class="marquee-item">+420 728 722 185</span>
+    <span class="marquee-item">Argentinská 702/1</span>
+    <span class="marquee-item">Dance · Music · Vibes</span>
+  </div>
+</div>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="section-inner">
+    <div class="section-label reveal" id="adv-label">01 — Proč my</div>
+    <h2 class="section-title reveal" id="adv-title">NAŠE<br>VÝHODY</h2>
+    <div class="advantages-grid">
+      <div class="adv-card reveal reveal-delay-1">
+        <span class="adv-number">01</span>
+        <span class="adv-icon">🎵</span>
+        <div class="adv-title" id="adv1-title">Živá hudba & DJ sety</div>
+        <p class="adv-text" id="adv1-text">Každý víkend výběr nejlepší taneční hudby od profesionálních DJ's. House, R&B, Latino — pro každý vkus.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-number">02</span>
+        <span class="adv-icon">🍹</span>
+        <div class="adv-title" id="adv2-title">Bar plný chutí</div>
+        <p class="adv-text" id="adv2-text">Alkoholické, nealkoholické i míchané nápoje. Náš barmani připraví koktejly, které si budete pamatovat.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-number">03</span>
+        <span class="adv-icon">💃</span>
+        <div class="adv-title" id="adv3-title">Taneční parket</div>
+        <p class="adv-text" id="adv3-text">Prostorný taneční parket s profesionálním osvětlením a zvukovým systémem pro nejlepší zážitek.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-number">04</span>
+        <span class="adv-icon">✨</span>
+        <div class="adv-title" id="adv4-title">Jedinečná atmosféra</div>
+        <p class="adv-text" id="adv4-text">Stylový interiér, VIP zóna a výjimečná atmosféra pro nezapomenutelné večery.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-number">05</span>
+        <span class="adv-icon">📍</span>
+        <div class="adv-title" id="adv5-title">Skvělá poloha</div>
+        <p class="adv-text" id="adv5-text">Holešovice — živá čtvrť Prahy. Snadná dostupnost MHD, metro Nádraží Holešovice jen kroky od nás.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-4">
+        <span class="adv-number">06</span>
+        <span class="adv-icon">🎉</span>
+        <div class="adv-title" id="adv6-title">Soukromé akce</div>
+        <p class="adv-text" id="adv6-text">Pronájem prostoru pro narozeniny, firemní party, rozlučky a jiné soukromé akce dle dohodnutých podmínek.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="2">2</span>
+      <span class="stat-label" id="stat1-label">Noci v týdnu</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-number">8h</span>
+      <span class="stat-label" id="stat2-label">Každou noc</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-number">3+</span>
+      <span class="stat-label" id="stat3-label">Druhy nápojů</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-number">💯</span>
+      <span class="stat-label" id="stat4-label">Vibes zaručeny</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label reveal" id="srv-label">02 — Nabídka</div>
+    <h2 class="section-title reveal" id="srv-title">NAŠE<br>SLUŽBY</h2>
+    <div class="services-layout reveal">
+      <div class="services-list">
+        <div class="srv-tab active" onclick="showService(0)">
+          <span class="srv-tab-icon">🍸</span>
+          <span class="srv-tab-name" id="srv-tab0">Bar & Nápoje</span>
+        </div>
+        <div class="srv-tab" onclick="showService(1)">
+          <span class="srv-tab-icon">🎧</span>
+          <span class="srv-tab-name" id="srv-tab1">DJ & Hudba</span>
+        </div>
+        <div class="srv-tab" onclick="showService(2)">
+          <span class="srv-tab-icon">💃</span>
+          <span class="srv-tab-name" id="srv-tab2">Taneční večery</span>
+        </div>
+        <div class="srv-tab" onclick="showService(3)">
+          <span class="srv-tab-icon">🎂</span>
+          <span class="srv-tab-name" id="srv-tab3">Soukromé akce</span>
+        </div>
+        <div class="srv-tab" onclick="showService(4)">
+          <span class="srv-tab-icon">⭐</span>
+          <span class="srv-tab-name" id="srv-tab4">VIP zóna</span>
+        </div>
+      </div>
+      <div class="services-panel">
+        <div class="srv-panel active" id="panel-0">
+          <div class="srv-visual"><div class="srv-visual-glow"></div><div class="srv-visual-emoji">🍸</div></div>
+          <h3 class="srv-panel-title" id="panel0-title">Bar & Nápoje</h3>
+          <p class="srv-panel-desc" id="panel0-desc">Nabízíme široký výběr alkoholických, nealkoholických a míchených nápojů. Naši zkušení barmani připraví klasické i originální koktejly pro každého hosta.</p>
+          <div class="srv-meta">
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm0-l1">Otevřeno</span>
+              <span class="srv-meta-value">Pá–So</span>
+            </div>
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm0-l2">Od</span>
+              <span class="srv-meta-value">21:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="srv-panel" id="panel-1">
+          <div class="srv-visual"><div class="srv-visual-glow"></div><div class="srv-visual-emoji">🎧</div></div>
+          <h3 class="srv-panel-title" id="panel1-title">DJ & Hudba</h3>
+          <p class="srv-panel-desc" id="panel1-desc">Každý víkend profesionální DJ sety. House, R&B, Latino a komerční hity — mix pro každý vkus tak, abyste tancovali až do rána.</p>
+          <div class="srv-meta">
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm1-l1">Žánry</span>
+              <span class="srv-meta-value">MIX</span>
+            </div>
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm1-l2">Zvuk</span>
+              <span class="srv-meta-value">PRO</span>
+            </div>
+          </div>
+        </div>
+        <div class="srv-panel" id="panel-2">
+          <div class="srv-visual"><div class="srv-visual-glow"></div><div class="srv-visual-emoji">💃</div></div>
+          <h3 class="srv-panel-title" id="panel2-title">Taneční večery</h3>
+          <p class="srv-panel-desc" id="panel2-desc">Prostorný taneční parket pro volný tanec. Světelné show, fog machine a energie, která vás pohltí. Přijďte si zatančit každý pátek a sobotu.</p>
+          <div class="srv-meta">
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm2-l1">Vstup</span>
+              <span class="srv-meta-value">VOLNÝ</span>
+            </div>
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm2-l2">Taneční parket</span>
+              <span class="srv-meta-value">VELKÝ</span>
+            </div>
+          </div>
+        </div>
+        <div class="srv-panel" id="panel-3">
+          <div class="srv-visual"><div class="srv-visual-glow"></div><div class="srv-visual-emoji">🎂</div></div>
+          <h3 class="srv-panel-title" id="panel3-title">Soukromé akce</h3>
+          <p class="srv-panel-desc" id="panel3-desc">Pronájem celého prostoru nebo části club pro vaše soukromé akce — narozeniny, rozlučky, firemní večírky. Individuální podmínky dle dohodnutí.</p>
+          <div class="srv-meta">
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm3-l1">Kontakt</span>
+              <span class="srv-meta-value">TEL</span>
+            </div>
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm3-l2">Možnosti</span>
+              <span class="srv-meta-value">VŠE</span>
+            </div>
+          </div>
+        </div>
+        <div class="srv-panel" id="panel-4">
+          <div class="srv-visual"><div class="srv-visual-glow"></div><div class="srv-visual-emoji">⭐</div></div>
+          <h3 class="srv-panel-title" id="panel4-title">VIP zóna</h3>
+          <p class="srv-panel-desc" id="panel4-desc">Výhradní VIP prostory pro skupiny, které chtějí extra pohodlí a soukromí s výhledem na taneční parket. Rezervace a dotazy na telefonu.</p>
+          <div class="srv-meta">
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm4-l1">Kapacita</span>
+              <span class="srv-meta-value">SKUPINY</span>
+            </div>
+            <div class="srv-meta-item">
+              <span class="srv-meta-label" id="pm4-l2">Rezervace</span>
+              <span class="srv-meta-value">TEL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / ATMOSPHERE -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-label reveal" id="gal-label">03 — Atmosféra</div>
+    <h2 class="section-title reveal" id="gal-title">ZAŽIJ<br>NOCI</h2>
+    <div class="gallery-grid reveal">
+      <div class="gallery-card">
+        <div class="gallery-card-bg gc1">🎶</div>
+        <div class="gallery-card-border"></div>
+        <div class="gallery-card-overlay">
+          <div class="gc-title" id="gc1-title">Páteční noci</div>
+          <div class="gc-sub" id="gc1-sub">21:00 — 05:00</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-bg gc2">🕺</div>
+        <div class="gallery-card-border"></div>
+        <div class="gallery-card-overlay">
+          <div class="gc-title" id="gc2-title">Dance floor</div>
+          <div class="gc-sub" id="gc2-sub">Prostor pro tanec</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-bg gc3">💫</div>
+        <div class="gallery-card-border"></div>
+        <div class="gallery-card-overlay">
+          <div class="gc-title" id="gc3-title">Světelná show</div>
+          <div class="gc-sub" id="gc3-sub">LED efekty</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-bg gc4">🍹</div>
+        <div class="gallery-card-border"></div>
+        <div class="gallery-card-overlay">
+          <div class="gc-title" id="gc4-title">Bar & koktejly</div>
+          <div class="gc-sub" id="gc4-sub">Všechny druhy nápojů</div>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-card-bg gc5">🎉</div>
+        <div class="gallery-card-border"></div>
+        <div class="gallery-card-overlay">
+          <div class="gc-title" id="gc5-title">Sobotní párty</div>
+          <div class="gc-sub" id="gc5-sub">21:00 — 05:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO & HOURS -->
+<section id="info">
+  <div class="section-inner">
+    <div class="section-label reveal" id="info-label">04 — Kontakt & Hodiny</div>
+    <h2 class="section-title reveal" id="info-title">PŘIJĎ<br>K NÁM</h2>
+    <div class="info-grid">
+      <div class="reveal">
+        <div class="info-block-title" id="hours-title">Otevírací hodiny</div>
+        <table class="hours-table">
+          <tr><td id="h-mon">Pondělí</td><td><span class="dot dot-closed"></span><span class="hours-closed" id="h-closed">Zavřeno</span></td></tr>
+          <tr><td id="h-tue">Úterý</td><td><span class="dot dot-closed"></span><span class="hours-closed" id="h-closed2">Zavřeno</span></td></tr>
+          <tr><td id="h-wed">Středa</td><td><span class="dot dot-closed"></span><span class="hours-closed" id="h-closed3">Zavřeno</span></td></tr>
+          <tr><td id="h-thu">Čtvrtek</td><td><span class="dot dot-closed"></span><span class="hours-closed" id="h-closed4">Zavřeno</span></td></tr>
+          <tr class="open-day"><td id="h-fri">Pátek</td><td><span class="dot dot-open"></span>21:00–05:00</td></tr>
+          <tr class="open-day"><td id="h-sat">Sobota</td><td><span class="dot dot-open"></span>21:00–05:00</td></tr>
+          <tr><td id="h-sun">Neděle</td><td><span class="dot dot-closed"></span><span class="hours-closed" id="h-closed5">Zavřeno</span></td></tr>
+        </table>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="info-block-title" id="contact-title">Kontakt</div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div class="contact-details">
+              <div class="contact-label" id="ct-phone">Telefon</div>
+              <div class="contact-value"><a href="tel:+420728722185">+420 728 722 185</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div class="contact-details">
+              <div class="contact-label" id="ct-addr">Adresa</div>
+              <div class="contact-value">Argentinská 702/1<br>170 00 Praha, Holešovice</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📘</span>
+            <div class="contact-details">
+              <div class="contact-label">Facebook</div>
+              <div class="contact-value"><a href="https://www.facebook.com/Style-Dance-Club-1205063152877999" target="_blank">Style Dance Club</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🏢</span>
+            <div class="contact-details">
+              <div class="contact-label" id="ct-ico">IČO</div>
+              <div class="contact-value">24257176</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="section-inner">
+    <div class="section-label reveal" id="map-label">05 — Jak nás najít</div>
+    <h2 class="section-title reveal" id="map-title">NAJDI<br>NÁS</h2>
+    <div class="map-container reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2559.1!2d14.4168213!3d50.1286396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470bebd82bf472eb%3A0xd60adad2c81b0275!2sStyl%20Dance%20Club!5e0!3m2!1scs!2scz!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Style Dance Club mapa">
+      </iframe>
+      <div class="map-overlay-corner tl"></div>
+      <div class="map-overlay-corner tr"></div>
+      <div class="map-overlay-corner bl"></div>
+      <div class="map-overlay-corner br"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">STYLE<span>.</span>DANCE</div>
+        <div class="footer-tagline" id="footer-tagline">Praha · Holešovice · Pá & So 21–5h</div>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h4 id="fnav-club">Club</h4>
+          <ul>
+            <li><a href="#advantages" id="fnav-adv">Výhody</a></li>
+            <li><a href="#services" id="fnav-srv">Služby</a></li>
+            <li><a href="#gallery" id="fnav-gal">Atmosféra</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4 id="fnav-info">Informace</h4>
+          <ul>
+            <li><a href="#info" id="fnav-contact">Kontakt</a></li>
+            <li><a href="#map-section" id="fnav-map">Mapa</a></li>
+            <li><a href="tel:+420728722185">+420 728 722 185</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" id="footer-copy">© 2024 Style Dance Club. Argentinská 702/1, Praha 7.</div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/Style-Dance-Club-1205063152877999" target="_blank" title="Facebook">f</a>
+        <a href="tel:+420728722185" title="Telefon">☎</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ──────────── LOADER ──────────── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('loader-exit');
+    setTimeout(() => { loader.style.display = 'none'; }, 800);
+  }, 2600);
+});
+
+/* ──────────── CURSOR ──────────── */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .adv-card, .gallery-card, .srv-tab').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    cursorRing.style.width = '60px';
+    cursorRing.style.height = '60px';
+    cursorRing.style.borderColor = 'rgba(201,168,76,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    cursorRing.style.width = '40px';
+    cursorRing.style.height = '40px';
+    cursorRing.style.borderColor = 'var(--gold)';
+  });
+});
+
+/* ──────────── PARTICLES ──────────── */
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function createParticle() {
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    size: Math.random() * 2 + 0.5,
+    alpha: Math.random() * 0.5 + 0.1,
+    color: Math.random() > 0.6 ? '#C9A84C' : '#ffffff'
+  };
+}
+
+for (let i = 0; i < 80; i++) particles.push(createParticle());
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  // draw connections
+  particles.forEach((p, i) => {
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dist = Math.hypot(p.x - q.x, p.y - q.y);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = '#C9A84C';
+        ctx.globalAlpha = (1 - dist / 120) * 0.08;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ──────────── SCROLL REVEAL ──────────── */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ──────────── SERVICES TABS ──────────── */
+function showService(index) {
+  document.querySelectorAll('.srv-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.srv-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+}
+
+/* ──────────── MOBILE NAV ──────────── */
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  const hamburger = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  hamburger.classList.toggle('open');
+}
+
+/* ──────────── LANGUAGE SYSTEM ──────────── */
+const translations = {
+  cs: {
+    'hero-desc': 'Taneční club v srdci Holešovic. Otevřeno každý pátek a sobotu od 21:00 do 5:00. Přijď si zatančit, zapomenout a prožít nezapomenutelnou noc.',
+    'cta-primary': 'Rezervuj místo',
+    'cta-secondary': 'Naše Služby',
+    'adv-label': '01 — Proč my',
+    'adv-title': 'NAŠE\nVÝHODY',
+    'adv1-title': 'Živá hudba & DJ sety',
+    'adv1-text': 'Každý víkend výběr nejlepší taneční hudby od profesionálních DJ\'s. House, R&B, Latino — pro každý vkus.',
+    'adv2-title': 'Bar plný chutí',
+    'adv2-text': 'Alkoholické, nealkoholické i míchané nápoje. Náš barmani připraví koktejly, které si budete pamatovat.',
+    'adv3-title': 'Taneční parket',
+    'adv3-text': 'Prostorný taneční parket s profesionálním osvětlením a zvukovým systémem pro nejlepší zážitek.',
+    'adv4-title': 'Jedinečná atmosféra',
+    'adv4-text': 'Stylový interiér, VIP zóna a výjimečná atmosféra pro nezapomenutelné večery.',
+    'adv5-title': 'Skvělá poloha',
+    'adv5-text': 'Holešovice — živá čtvrť Prahy. Snadná dostupnost MHD, metro Nádraží Holešovice jen kroky od nás.',
+    'adv6-title': 'Soukromé akce',
+    'adv6-text': 'Pronájem prostoru pro narozeniny, firemní party, rozlučky a jiné soukromé akce dle dohodnutých podmínek.',
+    'stat1-label': 'Noci v týdnu', 'stat2-label': 'Každou noc', 'stat3-label': 'Druhy nápojů', 'stat4-label': 'Vibes zaručeny',
+    'srv-label': '02 — Nabídka', 'srv-title': 'NAŠE\nSLUŽBY',
+    'srv-tab0': 'Bar & Nápoje', 'srv-tab1': 'DJ & Hudba', 'srv-tab2': 'Taneční večery', 'srv-tab3': 'Soukromé akce', 'srv-tab4': 'VIP zóna',
+    'panel0-title': 'Bar & Nápoje', 'panel0-desc': 'Nabízíme široký výběr alkoholických, nealkoholických a míchených nápojů. Naši zkušení barmani připraví klasické i originální koktejly pro každého hosta.',
+    'pm0-l1': 'Otevřeno', 'pm0-l2': 'Od',
+    'panel1-title': 'DJ & Hudba', 'panel1-desc': 'Každý víkend profesionální DJ sety. House, R&B, Latino a komerční hity — mix pro každý vkus tak, abyste tancovali až do rána.',
+    'pm1-l1': 'Žánry', 'pm1-l2': 'Zvuk',
+    'panel2-title': 'Taneční večery', 'panel2-desc': 'Prostorný taneční parket pro volný tanec. Světelné show, fog machine a energie, která vás pohltí.',
+    'pm2-l1': 'Vstup', 'pm2-l2': 'Taneční parket',
+    'panel3-title': 'Soukromé akce', 'panel3-desc': 'Pronájem celého prostoru nebo části club pro vaše soukromé akce — narozeniny, rozlučky, firemní večírky.',
+    'pm3-l1': 'Kontakt', 'pm3-l2': 'Možnosti',
+    'panel4-title': 'VIP zóna', 'panel4-desc': 'Výhradní VIP prostory pro skupiny, které chtějí extra pohodlí a soukromí s výhledem na taneční parket.',
+    'pm4-l1': 'Kapacita', 'pm4-l2': 'Rezervace',
+    'gal-label': '03 — Atmosféra', 'gal-title': 'ZAŽIJ\nNOCI',
+    'gc1-title': 'Páteční noci', 'gc1-sub': '21:00 — 05:00',
+    'gc2-title': 'Dance floor', 'gc2-sub': 'Prostor pro tanec',
+    'gc3-title': 'Světelná show', 'gc3-sub': 'LED efekty',
+    'gc4-title': 'Bar & koktejly', 'gc4-sub': 'Všechny druhy nápojů',
+    'gc5-title': 'Sobotní párty', 'gc5-sub': '21:00 — 05:00',
+    'info-label': '04 — Kontakt & Hodiny', 'info-title': 'PŘIJĎ\nK NÁM',
+    'hours-title': 'Otevírací hodiny',
+    'h-mon': 'Pondělí', 'h-tue': 'Úterý', 'h-wed': 'Středa', 'h-thu': 'Čtvrtek', 'h-fri': 'Pátek', 'h-sat': 'Sobota', 'h-sun': 'Neděle',
+    'h-closed': 'Zavřeno', 'h-closed2': 'Zavřeno', 'h-closed3': 'Zavřeno', 'h-closed4': 'Zavřeno', 'h-closed5': 'Zavřeno',
+    'contact-title': 'Kontakt', 'ct-phone': 'Telefon', 'ct-addr': 'Adresa', 'ct-ico': 'IČO',
+    'map-label': '05 — Jak nás najít', 'map-title': 'NAJDI\nNÁS',
+    'footer-tagline': 'Praha · Holešovice · Pá & So 21–5h',
+    'fnav-club': 'Club', 'fnav-adv': 'Výhody', 'fnav-srv': 'Služby', 'fnav-gal': 'Atmosféra',
+    'fnav-info': 'Informace', 'fnav-contact': 'Kontakt', 'fnav-map': 'Mapa',
+    'footer-copy': '© 2024 Style Dance Club. Argentinská 702/1, Praha 7.',
+    'nav-adv': 'Výhody', 'nav-srv': 'Služby', 'nav-gal': 'Atmosféra', 'nav-info': 'Kontakt', 'nav-map': 'Mapa',
+  },
+  en: {
+    'hero-desc': 'Dance club in the heart of Holešovice. Open every Friday and Saturday from 9PM to 5AM. Come to dance, forget everything and experience an unforgettable night.',
+    'cta-primary': 'Reserve your spot',
+    'cta-secondary': 'Our Services',
+    'adv-label': '01 — Why us',
+    'adv-title': 'OUR\nADVANTAGES',
+    'adv1-title': 'Live music & DJ sets',
+    'adv1-text': 'Every weekend the best dance music from professional DJs. House, R&B, Latino — for every taste.',
+    'adv2-title': 'Full bar experience',
+    'adv2-text': 'Alcoholic, non-alcoholic and mixed drinks. Our bartenders will prepare cocktails you\'ll remember.',
+    'adv3-title': 'Dance floor',
+    'adv3-text': 'Spacious dance floor with professional lighting and sound system for the best experience.',
+    'adv4-title': 'Unique atmosphere',
+    'adv4-text': 'Stylish interior, VIP zone and exceptional atmosphere for unforgettable evenings.',
+    'adv5-title': 'Great location',
+    'adv5-text': 'Holešovice — vibrant Prague district. Easy public transport access, Holešovice metro station steps away.',
+    'adv6-title': 'Private events',
+    'adv6-text': 'Venue rental for birthdays, company parties, bachelor parties and other private events.',
+    'stat1-label': 'Nights per week', 'stat2-label': 'Every night', 'stat3-label': 'Types of drinks', 'stat4-label': 'Vibes guaranteed',
+    'srv-label': '02 — Offer', 'srv-title': 'OUR\nSERVICES',
+    'srv-tab0': 'Bar & Drinks', 'srv-tab1': 'DJ & Music', 'srv-tab2': 'Dance nights', 'srv-tab3': 'Private events', 'srv-tab4': 'VIP zone',
+    'panel0-title': 'Bar & Drinks', 'panel0-desc': 'We offer a wide selection of alcoholic, non-alcoholic and mixed drinks. Our experienced bartenders will prepare classic and original cocktails for every guest.',
+    'pm0-l1': 'Open', 'pm0-l2': 'From',
+    'panel1-title': 'DJ & Music', 'panel1-desc': 'Professional DJ sets every weekend. House, R&B, Latino and commercial hits — a mix for every taste to keep you dancing till dawn.',
+    'pm1-l1': 'Genres', 'pm1-l2': 'Sound',
+    'panel2-title': 'Dance nights', 'panel2-desc': 'Spacious dance floor for freestyle dancing. Light show, fog machine and energy that will captivate you.',
+    'pm2-l1': 'Entry', 'pm2-l2': 'Dance floor',
+    'panel3-title': 'Private events', 'panel3-desc': 'Rental of the entire venue or part of the club for private events — birthdays, farewell parties, corporate evenings.',
+    'pm3-l1': 'Contact', 'pm3-l2': 'Options',
+    'panel4-title': 'VIP zone', 'panel4-desc': 'Exclusive VIP areas for groups wanting extra comfort and privacy with a view of the dance floor.',
+    'pm4-l1': 'Capacity', 'pm4-l2': 'Reservation',
+    'gal-label': '03 — Atmosphere', 'gal-title': 'FEEL\nTHE NIGHT',
+    'gc1-title': 'Friday nights', 'gc1-sub': '9PM — 5AM',
+    'gc2-title': 'Dance floor', 'gc2-sub': 'Space to dance',
+    'gc3-title': 'Light show', 'gc3-sub': 'LED effects',
+    'gc4-title': 'Bar & cocktails', 'gc4-sub': 'All types of drinks',
+    'gc5-title': 'Saturday party', 'gc5-sub': '9PM — 5AM',
+    'info-label': '04 — Contact & Hours', 'info-title': 'FIND\nUS',
+    'hours-title': 'Opening hours',
+    'h-mon': 'Monday', 'h-tue': 'Tuesday', 'h-wed': 'Wednesday', 'h-thu': 'Thursday', 'h-fri': 'Friday', 'h-sat': 'Saturday', 'h-sun': 'Sunday',
+    'h-closed': 'Closed', 'h-closed2': 'Closed', 'h-closed3': 'Closed', 'h-closed4': 'Closed', 'h-closed5': 'Closed',
+    'contact-title': 'Contact', 'ct-phone': 'Phone', 'ct-addr': 'Address', 'ct-ico': 'Company ID',
+    'map-label': '05 — How to find us', 'map-title': 'FIND\nUS',
+    'footer-tagline': 'Prague · Holešovice · Fri & Sat 9PM–5AM',
+    'fnav-club': 'Club', 'fnav-adv': 'Advantages', 'fnav-srv': 'Services', 'fnav-gal': 'Atmosphere',
+    'fnav-info': 'Information', 'fnav-contact': 'Contact', 'fnav-map': 'Map',
+    'footer-copy': '© 2024 Style Dance Club. Argentinská 702/1, Prague 7.',
+    'nav-adv': 'Advantages', 'nav-srv': 'Services', 'nav-gal': 'Atmosphere', 'nav-info': 'Contact', 'nav-map': 'Map',
+  },
+  de: {
+    'hero-desc': 'Tanzclub im Herzen von Holešovice. Jeden Freitag und Samstag von 21:00 bis 5:00 Uhr geöffnet. Komm tanzen, vergiss alles und erlebe eine unvergessliche Nacht.',
+    'cta-primary': 'Platz reservieren',
+    'cta-secondary': 'Unsere Dienste',
+    'adv-label': '01 — Warum wir',
+    'adv-title': 'UNSERE\nVORTEILE',
+    'adv1-title': 'Live-Musik & DJ-Sets',
+    'adv1-text': 'Jedes Wochenende die beste Tanzmusik von professionellen DJs. House, R&B, Latino — für jeden Geschmack.',
+    'adv2-title': 'Volle Bar-Erfahrung',
+    'adv2-text': 'Alkoholische, alkoholfreie und gemischte Getränke. Unsere Barkeeper kreieren unvergessliche Cocktails.',
+    'adv3-title': 'Tanzfläche',
+    'adv3-text': 'Geräumige Tanzfläche mit professioneller Beleuchtung und Soundanlage für das beste Erlebnis.',
+    'adv4-title': 'Einzigartige Atmosphäre',
+    'adv4-text': 'Stilvolles Interieur, VIP-Bereich und außergewöhnliche Atmosphäre für unvergessliche Abende.',
+    'adv5-title': 'Tolle Lage',
+    'adv5-text': 'Holešovice — lebendiges Prager Viertel. Gute ÖPNV-Anbindung, U-Bahnhof Nádraží Holešovice in der Nähe.',
+    'adv6-title': 'Privatveranstaltungen',
+    'adv6-text': 'Raumvermietung für Geburtstage, Firmenfeiern, Abschiedspartys und andere private Veranstaltungen.',
+    'stat1-label': 'Nächte pro Woche', 'stat2-label': 'Jede Nacht', 'stat3-label': 'Getränkearten', 'stat4-label': 'Stimmung garantiert',
+    'srv-label': '02 — Angebot', 'srv-title': 'UNSERE\nDIENSTE',
+    'srv-tab0': 'Bar & Getränke', 'srv-tab1': 'DJ & Musik', 'srv-tab2': 'Tanzabende', 'srv-tab3': 'Privatveranstaltungen', 'srv-tab4': 'VIP-Bereich',
+    'panel0-title': 'Bar & Getränke', 'panel0-desc': 'Wir bieten eine große Auswahl an alkoholischen, alkoholfreien und gemischten Getränken. Unsere Barkeeper kreieren klassische und originelle Cocktails.',
+    'pm0-l1': 'Geöffnet', 'pm0-l2': 'Ab',
+    'panel1-title': 'DJ & Musik', 'panel1-desc': 'Professionelle DJ-Sets jedes Wochenende. House, R&B, Latino und kommerzielle Hits — ein Mix für jeden Geschmack.',
+    'pm1-l1': 'Genres', 'pm1-l2': 'Sound',
+    'panel2-title': 'Tanzabende', 'panel2-desc': 'Geräumige Tanzfläche für freies Tanzen. Lichtshow, Nebelmaschine und Energie, die Sie mitreißt.',
+    'pm2-l1': 'Eintritt', 'pm2-l2': 'Tanzfläche',
+    'panel3-title': 'Privatveranstaltungen', 'panel3-desc': 'Vermietung des gesamten Raumes oder eines Teils für private Veranstaltungen — Geburtstage, Abschiedsfeiern, Firmenfeiern.',
+    'pm3-l1': 'Kontakt', 'pm3-l2': 'Optionen',
+    'panel4-title': 'VIP-Bereich', 'panel4-desc': 'Exklusive VIP-Bereiche für Gruppen, die besonderen Komfort und Privatsphäre mit Blick auf die Tanzfläche genießen möchten.',
+    'pm4-l1': 'Kapazität', 'pm4-l2': 'Reservierung',
+    'gal-label': '03 — Atmosphäre', 'gal-title': 'ERLEBE\nDIE NACHT',
+    'gc1-title': 'Freitagsnächte', 'gc1-sub': '21:00 — 05:00',
+    'gc2-title': 'Tanzfläche', 'gc2-sub': 'Raum zum Tanzen',
+    'gc3-title': 'Lichtshow', 'gc3-sub': 'LED-Effekte',
+    'gc4-title': 'Bar & Cocktails', 'gc4-sub': 'Alle Getränkearten',
+    'gc5-title': 'Samstagparty', 'gc5-sub': '21:00 — 05:00',
+    'info-label': '04 — Kontakt & Öffnungszeiten', 'info-title': 'KOMM\nZU UNS',
+    'hours-title': 'Öffnungszeiten',
+    'h-mon': 'Montag', 'h-tue': 'Dienstag', 'h-wed': 'Mittwoch', 'h-thu': 'Donnerstag', 'h-fri': 'Freitag', 'h-sat': 'Samstag', 'h-sun': 'Sonntag',
+    'h-closed': 'Geschlossen', 'h-closed2': 'Geschlossen', 'h-closed3': 'Geschlossen', 'h-closed4': 'Geschlossen', 'h-closed5': 'Geschlossen',
+    'contact-title': 'Kontakt', 'ct-phone': 'Telefon', 'ct-addr': 'Adresse', 'ct-ico': 'Firmen-ID',
+    'map-label': '05 — Wie man uns findet', 'map-title': 'FINDE\nUNS',
+    'footer-tagline': 'Prag · Holešovice · Fr & Sa 21–5 Uhr',
+    'fnav-club': 'Club', 'fnav-adv': 'Vorteile', 'fnav-srv': 'Dienste', 'fnav-gal': 'Atmosphäre',
+    'fnav-info': 'Informationen', 'fnav-contact': 'Kontakt', 'fnav-map': 'Karte',
+    'footer-copy': '© 2024 Style Dance Club. Argentinská 702/1, Prag 7.',
+    'nav-adv': 'Vorteile', 'nav-srv': 'Dienste', 'nav-gal': 'Atmosphäre', 'nav-info': 'Kontakt', 'nav-map': 'Karte',
+  },
+  ru: {
+    'hero-desc': 'Танцевальный клуб в сердце Голешовице. Открыт каждую пятницу и субботу с 21:00 до 5:00. Приходи танцевать, забыть обо всём и провести незабываемую ночь.',
+    'cta-primary': 'Забронировать место',
+    'cta-secondary': 'Наши Услуги',
+    'adv-label': '01 — Почему мы',
+    'adv-title': 'НАШИ\nПРЕИМУЩЕСТВА',
+    'adv1-title': 'Живая музыка & DJ сеты',
+    'adv1-text': 'Каждые выходные лучшая танцевальная музыка от профессиональных DJ\'s. House, R&B, Latino — на любой вкус.',
+    'adv2-title': 'Полноценный бар',
+    'adv2-text': 'Алкогольные, безалкогольные и смешанные напитки. Наши бармены приготовят коктейли, которые вы запомните.',
+    'adv3-title': 'Танцпол',
+    'adv3-text': 'Просторный танцпол с профессиональным освещением и звуковой системой для лучшего опыта.',
+    'adv4-title': 'Уникальная атмосфера',
+    'adv4-text': 'Стильный интерьер, VIP-зона и исключительная атмосфера для незабываемых вечеров.',
+    'adv5-title': 'Отличное расположение',
+    'adv5-text': 'Голешовице — живой район Праги. Удобный общественный транспорт, станция метро Nádraží Holešovice рядом.',
+    'adv6-title': 'Частные мероприятия',
+    'adv6-text': 'Аренда помещения для дней рождения, корпоративов, вечеринок и других частных мероприятий.',
+    'stat1-label': 'Ночи в неделю', 'stat2-label': 'Каждую ночь', 'stat3-label': 'Виды напитков', 'stat4-label': 'Вайбы гарантированы',
+    'srv-label': '02 — Предложение', 'srv-title': 'НАШИ\nУСЛУГИ',
+    'srv-tab0': 'Бар & Напитки', 'srv-tab1': 'DJ & Музыка', 'srv-tab2': 'Танцевальные вечера', 'srv-tab3': 'Частные мероприятия', 'srv-tab4': 'VIP-зона',
+    'panel0-title': 'Бар & Напитки', 'panel0-desc': 'Широкий выбор алкогольных, безалкогольных и смешанных напитков. Опытные бармены приготовят классические и оригинальные коктейли.',
+    'pm0-l1': 'Открыто', 'pm0-l2': 'С',
+    'panel1-title': 'DJ & Музыка', 'panel1-desc': 'Профессиональные DJ сеты каждые выходные. House, R&B, Latino и коммерческие хиты — микс на любой вкус чтобы вы танцевали до рассвета.',
+    'pm1-l1': 'Жанры', 'pm1-l2': 'Звук',
+    'panel2-title': 'Танцевальные вечера', 'panel2-desc': 'Просторный танцпол для свободного танца. Световое шоу, дым-машина и энергия, которая вас захватит.',
+    'pm2-l1': 'Вход', 'pm2-l2': 'Танцпол',
+    'panel3-title': 'Частные мероприятия', 'panel3-desc': 'Аренда всего пространства или части клуба для ваших мероприятий — дни рождения, прощальные вечеринки, корпоративы.',
+    'pm3-l1': 'Контакт', 'pm3-l2': 'Возможности',
+    'panel4-title': 'VIP-зона', 'panel4-desc': 'Эксклюзивные VIP-пространства для групп, желающих дополнительного комфорта и приватности с видом на танцпол.',
+    'pm4-l1': 'Вместимость', 'pm4-l2': 'Бронирование',
+    'gal-label': '03 — Атмосфера', 'gal-title': 'ПОЧУВСТВУЙ\nНОЧЬ',
+    'gc1-title': 'Пятничные ночи', 'gc1-sub': '21:00 — 05:00',
+    'gc2-title': 'Танцпол', 'gc2-sub': 'Пространство для танца',
+    'gc3-title': 'Световое шоу', 'gc3-sub': 'LED эффекты',
+    'gc4-title': 'Бар & Коктейли', 'gc4-sub': 'Все виды напитков',
+    'gc5-title': 'Субботная вечеринка', 'gc5-sub': '21:00 — 05:00',
+    'info-label': '04 — Контакт & Часы', 'info-title': 'ПРИХОДИ\nК НАМ',
+    'hours-title': 'Часы работы',
+    'h-mon': 'Понедельник', 'h-tue': 'Вторник', 'h-wed': 'Среда', 'h-thu': 'Четверг', 'h-fri': 'Пятница', 'h-sat': 'Суббота', 'h-sun': 'Воскресенье',
+    'h-closed': 'Закрыто', 'h-closed2': 'Закрыто', 'h-closed3': 'Закрыто', 'h-closed4': 'Закрыто', 'h-closed5': 'Закрыто',
+    'contact-title': 'Контакт', 'ct-phone': 'Телефон', 'ct-addr': 'Адрес', 'ct-ico': 'ИНН',
+    'map-label': '05 — Как нас найти', 'map-title': 'НАЙДИ\nНАС',
+    'footer-tagline': 'Прага · Голешовице · Пт & Сб 21–5ч',
+    'fnav-club': 'Клуб', 'fnav-adv': 'Преимущества', 'fnav-srv': 'Услуги', 'fnav-gal': 'Атмосфера',
+    'fnav-info': 'Информация', 'fnav-contact': 'Контакт', 'fnav-map': 'Карта',
+    'footer-copy': '© 2024 Style Dance Club. Argentinská 702/1, Прага 7.',
+    'nav-adv': 'Преимущества', 'nav-srv': 'Услуги', 'nav-gal': 'Атмосфера', 'nav-info': 'Контакт', 'nav-map': 'Карта',
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+
+  const t = translations[lang];
+  if (!t) return;
+
+  Object.entries(t).forEach(([id, text]) => {
+    // nav links
+    if (id.startsWith('nav-')) {
+      document.querySelectorAll(`[data-nav="${id}"]`).forEach(el => {
+        el.textContent = text;
+      });
+      return;
+    }
+    const el = document.getElementById(id);
+    if (el) {
+      if (id === 'adv-title' || id === 'srv-title') {
+        el.innerHTML = text.replace('\n', '<br>');
+      } else {
+        el.textContent = text;
+      }
+    }
+  });
+
+  document.documentElement.lang = lang;
+}
+
+// Init CS
+setLang('cs');
+</script>
+</body>
+</html>
